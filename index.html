@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SDC</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <div class="w-100 bg-primary-light position-sticky shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+          <div class="container-fluid header-container px-5">
+            <a class="navbar-brand text-black" href="#">
+              <img src="./assets/img/logo.webp" alt="SDC Logo" class="logo" />
+            </a>
+
+            <button
+              class="navbar-toggler text-black"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto gap-4">
+                <li class="nav-item">
+                  <a class="nav-link text-black" href="#">Recebimentos</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link text-black" href="#">Gastos</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link text-black" href="#">Metas</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="bg-white">
+      <div>
+        <img
+          src="./assets/img/empty-state.png"
+          alt="Empty State"
+          class="empty-state"
+        />
+        <p class="text-black fw-semibold text-center alert">
+          Você ainda não registrou nenhum recebimento
+        </p>
+        <button class="add-button">Cadastrar recebimentos</button>
+      </div>
+    </main>
+
+    <footer class="w-100 position-fixed bottom-0">
+      <div class="bg-primary-light text-black text-center py-3">
+        <p class="text-center my-auto">© 2025 SDC. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+      integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const menu = document.getElementById("navbarNav");
+        if (!menu) return;
+
+        let backdrop = document.getElementById("menu-backdrop");
+        if (!backdrop) {
+          backdrop = document.createElement("div");
+          backdrop.id = "menu-backdrop";
+          document.body.appendChild(backdrop);
+        }
+
+        menu.addEventListener("shown.bs.collapse", () => {
+          backdrop.classList.add("visible");
+        });
+
+        menu.addEventListener("hidden.bs.collapse", () => {
+          backdrop.classList.remove("visible");
+        });
+
+        backdrop.addEventListener("click", () => {
+          const bsCollapse =
+            bootstrap.Collapse.getInstance(menu) ||
+            new bootstrap.Collapse(menu);
+          bsCollapse.hide();
+        });
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const menuButton = document.querySelector(".navbar-toggler");
+        const menu = document.querySelector("#navbarNav");
+
+        menuButton.addEventListener("click", () => {
+          if (menu.classList.contains("open")) {
+            menu.classList.remove("open");
+            menu.classList.add("closed");
+          } else {
+            menu.classList.remove("closed");
+            menu.classList.add("open");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
